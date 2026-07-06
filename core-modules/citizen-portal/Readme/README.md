@@ -428,9 +428,9 @@ Ministry officer approval + all prerequisites complete (documents, training, pay
 
 ## Related Modules
 
-- [Agency-Employer-Dashboard.md](./Agency-Employer-Dashboard.md) — Job order and applicant verification
-- [Admin-Review-Console.md](./Admin-Review-Console.md) — Ministry approval workflow
-- [Mobile-Verification-App.md](./Mobile-Verification-App.md) — Airport/border QR scanning
+- [Agency Employer Dashboard](../../agency-employer-dashboard/Readme/README.md) — Job order and applicant verification
+- [Admin Review Console](../../admin-review-console/Readme/README.md) — Ministry approval workflow
+- [Mobile Verification App](../../mobile-verification-app/Readme/README.md) — Airport/border QR scanning
 
 ---
 

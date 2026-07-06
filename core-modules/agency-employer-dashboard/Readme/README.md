@@ -415,9 +415,9 @@ System-generated agency letters include:
 
 ## Related Modules
 
-- [Citizen-Portal.md](./Citizen-Portal.md) — Worker application submission
-- [Admin-Review-Console.md](./Admin-Review-Console.md) — Ministry review after agency verification
-- [Mobile-Verification-App.md](./Mobile-Verification-App.md) — Final pass verification at departure
+- [Citizen Portal](../../citizen-portal/Readme/README.md) — Worker application submission
+- [Admin Review Console](../../admin-review-console/Readme/README.md) — Ministry review after agency verification
+- [Mobile Verification App](../../mobile-verification-app/Readme/README.md) — Final pass verification at departure
 
 ---
 

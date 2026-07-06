@@ -429,9 +429,9 @@ Flag Raised → Assigned to Fraud Officer → Evidence Collection
 
 ## Related Modules
 
-- [Citizen-Portal.md](./Citizen-Portal.md) — Worker-facing application source
-- [Agency-Employer-Dashboard.md](./Agency-Employer-Dashboard.md) — Upstream agency verification
-- [Mobile-Verification-App.md](./Mobile-Verification-App.md) — Downstream pass verification at borders
+- [Citizen Portal](../../citizen-portal/Readme/README.md) — Worker-facing application source
+- [Agency Employer Dashboard](../../agency-employer-dashboard/Readme/README.md) — Upstream agency verification
+- [Mobile Verification App](../../mobile-verification-app/Readme/README.md) — Downstream pass verification at borders
 
 ---
 

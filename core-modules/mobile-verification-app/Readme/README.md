@@ -453,9 +453,9 @@ Timestamp | Officer ID | Device ID | Location | OWIC ID | Result
 
 ## Related Modules
 
-- [Citizen-Portal.md](./Citizen-Portal.md) — Source of digital passes presented for scanning
-- [Admin-Review-Console.md](./Admin-Review-Console.md) — Pass issuance and revocation control
-- [Agency-Employer-Dashboard.md](./Agency-Employer-Dashboard.md) — Upstream verification pipeline
+- [Citizen Portal](../../citizen-portal/Readme/README.md) — Source of digital passes presented for scanning
+- [Admin Review Console](../../admin-review-console/Readme/README.md) — Pass issuance and revocation control
+- [Agency Employer Dashboard](../../agency-employer-dashboard/Readme/README.md) — Upstream verification pipeline
 
 ---
 

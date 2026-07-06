@@ -18,6 +18,7 @@
 - [Project Goals](#project-goals)
 - [Current Challenges vs Digital Solutions](#current-challenges-vs-digital-solutions)
 - [System Architecture](#system-architecture)
+- [Project Structure](#project-structure)
 - [Core Modules](#core-modules)
 - [Digital OWIC User Journey](#digital-owic-user-journey)
 - [Security, Fraud Prevention & Data Privacy](#security-fraud-prevention--data-privacy)
@@ -116,16 +117,58 @@ d-OWIC ecosystem သည် အောက်ပါ အစိတ်အပိုင�
 
 ---
 
+## Project Structure
+
+```
+OWIC/
+├── README.md                          # Project overview (this file)
+├── OWIC Project.pdf                   # Original proposal
+│
+├── core-modules/                      # Core module specifications
+│   ├── citizen-portal/Readme/README.md
+│   ├── agency-employer-dashboard/Readme/README.md
+│   ├── admin-review-console/Readme/README.md
+│   └── mobile-verification-app/Readme/README.md
+│
+├── ui-ux/
+│   ├── Readme/README.md               # UI/UX overview & shared design system
+│   ├── web/Readme/README.md           # Web UI/UX (Citizen, Agency, Admin)
+│   └── mobile/Readme/README.md        # Mobile UI/UX (Verification App, PWA)
+│
+├── frontend/
+│   ├── web/Readme/README.md           # Web apps (Citizen, Agency, Admin)
+│   └── mobile/Readme/README.md        # Mobile Verification App + PWA
+│
+├── backend/Readme/README.md           # API, services, integrations
+├── database/Readme/README.md          # ER design, tables, migrations
+└── business-logic/Readme/README.md    # Workflows, rules, state machines
+```
+
+---
+
 ## Core Modules
 
-အသေးစိတ် functional specification များကို `core-modules/` folder တွင် module အမည်အလိုက် ဖိုင်များဖြင့် သီးခြား ထားရှိသည်:
+အသေးစိတ် functional specification များကို `core-modules/` folder တွင် module တစ်ခုချင်းစီ သီးခြား folder ဖြင့် ထားရှိသည်:
 
 | Module | Documentation |
 |--------|---------------|
-| **Citizen Portal** (အလုပ်သမား Portal) | [core-modules/Citizen-Portal.md](./core-modules/Citizen-Portal.md) |
-| **Agency / Employer Dashboard** (အေဂျင်စီ Portal) | [core-modules/Agency-Employer-Dashboard.md](./core-modules/Agency-Employer-Dashboard.md) |
-| **Admin Review Console** (ဝန်ထမ်း Console) | [core-modules/Admin-Review-Console.md](./core-modules/Admin-Review-Console.md) |
-| **Mobile Verification App** (စစ်ဆေးရေး App) | [core-modules/Mobile-Verification-App.md](./core-modules/Mobile-Verification-App.md) |
+| **Citizen Portal** (အလုပ်သမား Portal) | [core-modules/citizen-portal/Readme/README.md](./core-modules/citizen-portal/Readme/README.md) |
+| **Agency / Employer Dashboard** (အေဂျင်စီ Portal) | [core-modules/agency-employer-dashboard/Readme/README.md](./core-modules/agency-employer-dashboard/Readme/README.md) |
+| **Admin Review Console** (ဝန်ထမ်း Console) | [core-modules/admin-review-console/Readme/README.md](./core-modules/admin-review-console/Readme/README.md) |
+| **Mobile Verification App** (စစ်ဆေးရေး App) | [core-modules/mobile-verification-app/Readme/README.md](./core-modules/mobile-verification-app/Readme/README.md) |
+
+### Technical Documentation
+
+| Area | Documentation |
+|------|---------------|
+| **UI/UX — Overview** | [ui-ux/Readme/README.md](./ui-ux/Readme/README.md) |
+| **UI/UX — Web** | [ui-ux/web/Readme/README.md](./ui-ux/web/Readme/README.md) |
+| **UI/UX — Mobile** | [ui-ux/mobile/Readme/README.md](./ui-ux/mobile/Readme/README.md) |
+| **Frontend — Web** | [frontend/web/Readme/README.md](./frontend/web/Readme/README.md) |
+| **Frontend — Mobile** | [frontend/mobile/Readme/README.md](./frontend/mobile/Readme/README.md) |
+| **Backend** | [backend/Readme/README.md](./backend/Readme/README.md) |
+| **Database Design** | [database/Readme/README.md](./database/Readme/README.md) |
+| **Business Logic** | [business-logic/Readme/README.md](./business-logic/Readme/README.md) |
 
 ### Summary
 
@@ -316,13 +359,18 @@ OWIC လုပ်ငန်းစဉ်ကို secure, modern digital infrastru
 
 ## Project Documents
 
-| File | Description |
+| Path | Description |
 |------|-------------|
 | `OWIC Project.pdf` | Full project proposal (v1.0, July 3, 2026) |
-| `core-modules/Citizen-Portal.md` | Citizen Portal — detailed functional specification |
-| `core-modules/Agency-Employer-Dashboard.md` | Agency Dashboard — detailed functional specification |
-| `core-modules/Admin-Review-Console.md` | Admin Console — detailed functional specification |
-| `core-modules/Mobile-Verification-App.md` | Mobile Verification App — detailed functional specification |
+| `core-modules/*/Readme/README.md` | Core module functional specifications (4 modules) |
+| `ui-ux/Readme/README.md` | UI/UX overview & shared design system |
+| `ui-ux/web/Readme/README.md` | Web UI/UX — Citizen Portal, Agency, Admin |
+| `ui-ux/mobile/Readme/README.md` | Mobile UI/UX — Verification App, PWA |
+| `frontend/web/Readme/README.md` | Web frontend — Citizen Portal, Agency, Admin |
+| `frontend/mobile/Readme/README.md` | Mobile Verification App + Citizen PWA |
+| `backend/Readme/README.md` | Backend architecture, API endpoints, services |
+| `database/Readme/README.md` | Database schema, ER diagram, indexes |
+| `business-logic/Readme/README.md` | State machines, validation rules, workflows |
 
 ---
 
