@@ -133,7 +133,8 @@ OWIC/
 ├── ui-ux/
 │   ├── Readme/README.md               # UI/UX overview & shared design system
 │   ├── web/Readme/README.md           # Web UI/UX (Citizen, Agency, Admin)
-│   └── mobile/Readme/README.md        # Mobile UI/UX (Verification App, PWA)
+│   ├── mobile/Readme/README.md        # Mobile UI/UX (Verification App, PWA)
+│   └── presentation/                  # UI/UX slide decks (.html + .pptx)
 │
 ├── frontend/
 │   ├── web/Readme/README.md           # Web apps (Citizen, Agency, Admin)
@@ -363,6 +364,8 @@ OWIC လုပ်ငန်းစဉ်ကို secure, modern digital infrastru
 |------|-------------|
 | `OWIC Project.pdf` | Full project proposal (v1.0, July 3, 2026) |
 | `core-modules/*/Readme/README.md` | Core module functional specifications (4 modules) |
+| `ui-ux/presentation/UI-UX-Presentation.html` | UI/UX slide presentation (browser) |
+| `ui-ux/presentation/UI-UX-Presentation.pptx` | UI/UX slide presentation (PowerPoint) |
 | `ui-ux/Readme/README.md` | UI/UX overview & shared design system |
 | `ui-ux/web/Readme/README.md` | Web UI/UX — Citizen Portal, Agency, Admin |
 | `ui-ux/mobile/Readme/README.md` | Mobile UI/UX — Verification App, PWA |

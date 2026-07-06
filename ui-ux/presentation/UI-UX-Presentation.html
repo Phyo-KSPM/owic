@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>d-OWIC UI/UX Presentation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1B4F8A;
+      --primary-dark: #0F3460;
+      --secondary: #C9A227;
+      --success: #2E7D32;
+      --warning: #F57C00;
+      --error: #C62828;
+      --neutral-50: #FAFAFA;
+      --neutral-900: #212121;
+    }
+
+    .reveal {
+      font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+      color: var(--neutral-900);
+    }
+
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+      color: var(--primary-dark);
+      text-transform: none;
+    }
+
+    .reveal .slides section { text-align: left; }
+    .reveal .center-slide { text-align: center !important; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.55em;
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .badge-web { background: #E3F2FD; color: var(--primary); }
+    .badge-mobile { background: #FFF3E0; color: #E65100; }
+
+    .title-slide {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: white !important;
+      border-radius: 12px;
+      padding: 2rem !important;
+    }
+    .title-slide h1, .title-slide h2, .title-slide p { color: white !important; }
+    .title-slide .subtitle { opacity: 0.9; font-size: 0.9em; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.75rem; }
+
+    .card {
+      background: white;
+      border: 1px solid #E0E0E0;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      height: 100%;
+    }
+    .card h3 { margin-top: 0; font-size: 0.95em; }
+    .card p, .card li { font-size: 0.62em; line-height: 1.5; }
+
+    .persona-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--primary); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2em; font-weight: 700; margin-bottom: 0.5rem;
+    }
+
+    .color-swatch {
+      border-radius: 8px; padding: 0.75rem; color: white; text-align: center;
+      font-size: 0.5em; font-weight: 600;
+    }
+
+    .wireframe {
+      background: var(--neutral-50);
+      border: 2px dashed #BDBDBD;
+      border-radius: 12px;
+      padding: 0.75rem;
+      font-family: monospace;
+      font-size: 0.45em;
+      line-height: 1.4;
+      white-space: pre;
+    }
+
+    .flow-arrow { text-align: center; color: var(--primary); font-size: 1.5em; }
+
+    .result-valid { background: var(--success); color: white; padding: 1rem; border-radius: 12px; text-align: center; }
+    .result-error { background: var(--error); color: white; padding: 1rem; border-radius: 12px; text-align: center; }
+    .result-warn { background: var(--warning); color: white; padding: 1rem; border-radius: 12px; text-align: center; }
+
+    .principle-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--secondary); color: var(--primary-dark);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; margin-right: 0.5rem;
+    }
+
+    .highlight-box {
+      background: #E8F4FD;
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.65em;
+      margin-top: 1rem;
+    }
+
+    .small { font-size: 0.55em; color: #616161; }
+    .gold-line { border-top: 3px solid var(--secondary); width: 80px; margin: 1rem auto; }
+
+    .reveal .progress { color: var(--primary); }
+    .reveal .controls { color: var(--primary); }
+
+    table.compact { font-size: 0.55em; width: 100%; border-collapse: collapse; }
+    table.compact th { background: var(--primary); color: white; padding: 0.5rem; }
+    table.compact td { padding: 0.45rem; border-bottom: 1px solid #EEE; }
+
+    .step-flow {
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+      font-size: 0.5em;
+    }
+    .step-box {
+      background: var(--primary); color: white;
+      padding: 0.5rem 0.75rem; border-radius: 8px; text-align: center;
+      min-width: 90px;
+    }
+    .step-box.secondary { background: #5C85B5; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 1: Title -->
+      <section class="title-slide center-slide" data-background-color="#0F3460">
+        <p class="subtitle">Digital OWIC System (d-OWIC)</p>
+        <h1>UI / UX Design Presentation</h1>
+        <div class="gold-line"></div>
+        <p>ဒစ်ဂျစ်တယ် OWIC စနစ် — အသုံးပြုသူ အတွေ့အကြုံ ဒီဇိုင်း</p>
+        <p class="subtitle" style="margin-top: 2rem;">Legend Myanmar Technology · July 2026</p>
+      </section>
+
+      <!-- SLIDE 2: Agenda -->
+      <section>
+        <h2>အကြောင်းအရာများ / Agenda</h2>
+        <div class="grid-2">
+          <div class="card">
+            <ol style="font-size: 0.65em; line-height: 2;">
+              <li>UI/UX ဆိုတာ ဘာလဲ? ဘာကြောင့် အရေးကြီးလဲ?</li>
+              <li>d-OWIC မှာ ဘယ်သူတွေ သုံးမလဲ?</li>
+              <li>Web vs Mobile — ဘာတွေ ခွဲထားလဲ?</li>
+              <li>ဒီဇိုင်း စည်းမျဉ်းများ</li>
+            </ol>
+          </div>
+          <div class="card">
+            <ol start="5" style="font-size: 0.65em; line-height: 2;">
+              <li>အရောင်နှင့် ဖောင့် (Design System)</li>
+              <li>Web Applications (၃ ခု)</li>
+              <li>Mobile Applications (၂ ခု)</li>
+              <li>အသုံးပြုသူ လမ်းကြောင်း (User Flow)</li>
+              <li>နောက်ထပ် လုပ်ဆောင်ရမည့်အရာများ</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: What is UI/UX -->
+      <section>
+        <h2>UI / UX ဆိုတာ ဘာလဲ?</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🎨 UI (User Interface)</h3>
+            <p>မျက်လုံးဖြင့် မြင်ရတဲ့ အပိုင်း — အရောင်၊ ခလုတ်၊ မျက်နှာပြင်၊ စာလုံးများ</p>
+            <p><strong>ဥပမာ:</strong> လျှောက်လွှာ တင်ရန် ခလုတ်၊ အစိမ်းရောင် = အောင်မြင်</p>
+          </div>
+          <div class="card">
+            <h3>🧭 UX (User Experience)</h3>
+            <p>အသုံးပြုရတာ လွယ်ကူ/ခက်ခဲမှု — ဘယ်အဆင့်မှာ ဘာလုပ်ရမလဲ သိရှိနိုင်မှု</p>
+            <p><strong>ဥပမာ:</strong> ရန်ကုန်မလာ၊ ဖုန်းကနေ တစ်ဆင့်ချင်း လျှောက်ထားနိုင်</p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <strong>d-OWIC ရည်ရွယ်ချက်:</strong> အလုပ်သမားများ broker မလိုဘဲ၊ ရုံးမတက်ဘဲ၊ ဖုန်းနဲ့ OWIC လျှောက်ထားနိုင်ပြီး — ဝန်ထမ်းများလည်း လျင်မြန်စွာ စစ်ဆေးနိုင်ရန်
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Problem vs Solution -->
+      <section>
+        <h2>လက်ရှိ ပြဿနာ → UI/UX ဖြေရှင်းချက်</h2>
+        <table class="compact">
+          <thead>
+            <tr><th>ပြဿနာ</th><th>d-OWIC UI/UX ဖြေရှင်းချက်</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ရန်ကုန်/နေပြည်တော် ရုံးတက်ရမည်</td><td>📱 ဖုန်းကနေ နေရာမရွေး လျှောက်ထားနိုင် (Citizen Portal)</td></tr>
+            <tr><td>လျှောက်လွှာ အခြေအနေ မသိ</td><td>📊 Dashboard တွင် အဆင့်တိုင်း Progress Bar</td></tr>
+            <tr><td>စာရွက်စာတမ်း ရှုပ်ထွေး</td><td>📷 Camera ဖြင့် တိုက်ရိုက် upload + OCR</td></tr>
+            <tr><td>အတုအယောင် ကတ်</td><td>🔐 QR Scan ဖြင့် ချက်ချင်း အတည်ပြု (Verification App)</td></tr>
+            <tr><td>ရုံးတွဲ လူထူထပ်</td><td>📅 Biometric အချိန် ရွေးချယ်မှု (Smart Booking)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 5: Two Platforms -->
+      <section>
+        <h2>Platform နှစ်ခု — Web & Mobile</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-web">WEB</span>
+            <h3>Browser မှ အသုံးပြုမှု</h3>
+            <ul>
+              <li><strong>Citizen Portal</strong> — အလုပ်သမား (ဖုန်း browser)</li>
+              <li><strong>Agency Dashboard</strong> — အေဂျင်စီ (Computer)</li>
+              <li><strong>Admin Console</strong> — ဝန်ထမ်း (Computer)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="badge badge-mobile">MOBILE</span>
+            <h3>App / PWA</h3>
+            <ul>
+              <li><strong>Verification App</strong> — လေဆိပ်/နယ်စပ် (Native App)</li>
+              <li><strong>Citizen PWA</strong> — အလုပ်သမား (Home Screen Install)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="highlight-box">
+          တူညီတဲ့ အရောင်၊ ဖောင့် (Design System) သုံးပြီး — သုံးစွဲသူတစ်ဦးချင်းစီအတွက် သင့်တော်သော မျက်နှာပြင် ဒီဇိုင်း ခွဲထားသည်
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Personas -->
+      <section>
+        <h2>ဘယ်သူတွေ သုံးမလဲ? — User Personas</h2>
+        <div class="grid-4">
+          <div class="card center-slide">
+            <div class="persona-icon" style="margin: 0 auto 0.5rem;">မ</div>
+            <h3>မာလာ</h3>
+            <p><strong>အလုပ်သမား</strong></p>
+            <p>ဧရာဝတီတိုင်း · Android ဖုန်း · Facebook/Viber သုံးတတ်သည်</p>
+            <p class="small">→ Citizen Portal / PWA</p>
+          </div>
+          <div class="card center-slide">
+            <div class="persona-icon" style="margin: 0 auto 0.5rem;">က</div>
+            <h3>ဦးကျော်</h3>
+            <p><strong>အေဂျင်စီ</strong></p>
+            <p>ရန်ကုန် · Computer · လျှောက်ထားသူ စစ်ဆေးရ</p>
+            <p class="small">→ Agency Dashboard</p>
+          </div>
+          <div class="card center-slide">
+            <div class="persona-icon" style="margin: 0 auto 0.5rem;">စ</div>
+            <h3>ဒေါ်စု</h3>
+            <p><strong>ဝန်ထမ်း</strong></p>
+            <p>အလုပ်သမ္မန့် · Desktop · စာရွက် စစ်ဆေးရ</p>
+            <p class="small">→ Admin Console</p>
+          </div>
+          <div class="card center-slide">
+            <div class="persona-icon" style="margin: 0 auto 0.5rem;">မ</div>
+            <h3>ဦးမင်း</h3>
+            <p><strong>လေဆိပ်အရာရှိ</strong></p>
+            <p>ရန်ကုန်လေဆိပ် · Tablet · QR Scan လုပ်ရ</p>
+            <p class="small">→ Verification App</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Design Principles -->
+      <section>
+        <h2>ဒီဇိုင်း စည်းမျဉ်း ၅ ခု</h2>
+        <div style="font-size: 0.7em; line-height: 2.2;">
+          <p><span class="principle-num">1</span> <strong>ယုံကြည်မှု (Trust)</strong> — အစိုးရဝန်ဆောင်မှု ဖြစ်သောကြောင့် ရိုးရှင်း၊ တရားဝင် ပုံစံ</p>
+          <p><span class="principle-num">2</span> <strong>ရိုးရှင်းမှု (Simplicity)</strong> — Digital မကျွမ်းကျင်သူများလည်း နားလည်နိုင်</p>
+          <p><span class="principle-num">3</span> <strong>ပွင့်လင်းမြင်သာမှု (Transparency)</strong> — နောက်တစ်ဆင့် ဘာလုပ်ရမလဲ အမြဲပြသည်</p>
+          <p><span class="principle-num">4</span> <strong>အားလုံးပါဝင်နိုင် (Inclusive)</strong> — မြန်မာဘာသာ အဓိက၊ ဖတ်ရလွယ်</p>
+          <p><span class="principle-num">5</span> <strong>အမှားကာကွယ်မှု</strong> — မှန်ကန်မှ သာ Submit လုပ်နိုင်အောင် စစ်ဆေးသည်</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Color System -->
+      <section>
+        <h2>အရောင် စနစ် — Color Palette</h2>
+        <div class="grid-4" style="margin-bottom: 1rem;">
+          <div class="color-swatch" style="background: #1B4F8A;">Primary<br>#1B4F8A<br>ခလုတ်၊ ခေါင်းစီး</div>
+          <div class="color-swatch" style="background: #0F3460;">Primary Dark<br>#0F3460<br>Navigation</div>
+          <div class="color-swatch" style="background: #C9A227; color: #212121;">Secondary<br>#C9A227<br>အလှဆင်</div>
+          <div class="color-swatch" style="background: #2E7D32;">Success<br>#2E7D32<br>အောင်မြင် / VALID</div>
+        </div>
+        <div class="grid-3">
+          <div class="color-swatch" style="background: #F57C00;">Warning<br>#F57C00<br>စောင့်ဆိုင်း / Offline</div>
+          <div class="color-swatch" style="background: #C62828;">Error<br>#C62828<br>ငြင်းပယ် / FORGED</div>
+          <div class="color-swatch" style="background: #FAFAFA; color: #212121; border: 1px solid #DDD;">Background<br>#FAFAFA<br>မျက်နှာပြင်</div>
+        </div>
+        <div class="highlight-box">
+          အရောင်တစ်ခုတည်းဖြင့် မဆုံးဖြတ်ပါ — စာသား + icon ပါဝင်သည် (မျက်မမြင်သူများအတွက်)
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Web Overview -->
+      <section>
+        <h2><span class="badge badge-web">WEB</span> Web Applications — ၃ ခု</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🏠 Citizen Portal</h3>
+            <p><strong>သုံးသူ:</strong> အလုပ်သမား</p>
+            <p><strong>စက်:</strong> ဖုန်း (Mobile-first)</p>
+            <p>လျှောက်လွှာ · စာရွက် · ငွေပေး · Digital Pass</p>
+          </div>
+          <div class="card">
+            <h3>🏢 Agency Dashboard</h3>
+            <p><strong>သုံးသူ:</strong> အေဂျင်စီ</p>
+            <p><strong>စက်:</strong> Computer</p>
+            <p>Job Order · လျှောက်ထားသူ စစ်ဆေး · Quota</p>
+          </div>
+          <div class="card">
+            <h3>🏛️ Admin Console</h3>
+            <p><strong>သုံးသူ:</strong> ဝန်ထမ်း</p>
+            <p><strong>စက်:</strong> Computer</p>
+            <p>စာရွက်စစ် · Approve/Reject · Audit Log</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Citizen Portal Layout -->
+      <section>
+        <h2>Citizen Portal — ဖုန်းမျက်နှာပြင်</h2>
+        <div class="grid-2">
+          <div class="wireframe">┌─────────────────────┐
+│  d-OWIC    [မြန်မာ] │
+├─────────────────────┤
+│ လျှောက်လွှာ အခြေအနေ  │
+│ ████████░░  80%     │
+├─────────────────────┤
+│ ⚠ ဆေးစစ်မှတ် တင်ရန် │
+│  [ယခု တင်မည်]       │
+├─────────────────────┤
+│ 🏠  📋  🎫  ❓      │
+└─────────────────────┘</div>
+          <div>
+            <h3>အဓိက လုပ်ဆောင်ချက်များ</h3>
+            <ul style="font-size: 0.6em; line-height: 1.8;">
+              <li>✅ အဆင့်တိုင်း Progress Bar</li>
+              <li>✅ ဘာလုပ်ရမလဲ တစ်ချက်တည်း မြင်ရ</li>
+              <li>✅ Camera ဖြင့် စာရွက် တိုက်ရိုက် တင်နိုင်</li>
+              <li>✅ အောက်ခြေ Navigation — လွယ်ကူ</li>
+              <li>✅ မြန်မာဘာသာ အဓိက</li>
+            </ul>
+            <div class="highlight-box">ရန်ကုန် ရုံးမတက် — အိမ်ကနေ လျှောက်ထားနိုင်</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Agency & Admin Layout -->
+      <section>
+        <h2>Agency & Admin — Computer မျက်နှာပြင်</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Agency Dashboard</h3>
+            <div class="wireframe">┌───┬─────────────────┐
+│Nav│  KPI + Table    │
+│   │  လျှောက်ထားသူ    │
+│   │  စာရင်း          │
+└───┴─────────────────┘</div>
+            <p class="small">Sidebar + Data Table — စာရင်းကြည့်၊ Filter၊ Export</p>
+          </div>
+          <div>
+            <h3>Admin Console</h3>
+            <div class="wireframe">┌───┬──────────┬──────┐
+│Nav│ Document │Check │
+│   │ Viewer   │list  │
+│   │  (60%)   │(40%) │
+└───┴──────────┴──────┘</div>
+            <p class="small">Split Screen — စာရွက်ကြည့်ရင်း Approve/Reject လုပ်နိုင်</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Mobile Overview -->
+      <section>
+        <h2><span class="badge badge-mobile">MOBILE</span> Mobile Applications — ၂ ခု</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>📲 Verification App (Native)</h3>
+            <p><strong>သုံးသူ:</strong> လေဆိပ်/နယ်စပ် အရာရှိ</p>
+            <p><strong>ရည်ရွယ်ချက်:</strong> QR Scan → ၂ စက္ကန့်အတွင်း အတည်ပြု</p>
+            <ul>
+              <li>အပြင်ဘက်/နေရောင်ခြည် တွင် မြင်ရလွယ်</li>
+              <li>Offline လည်း အလုပ်လုပ်</li>
+              <li>အသံ + တုန်ခါမှု အကြောင်းကြား</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📱 Citizen PWA</h3>
+            <p><strong>သုံးသူ:</strong> အလုပ်သမား</p>
+            <p><strong>ရည်ရွယ်ချက်:</strong> Home Screen မှ တိုက်ရိုက် ဖွင့်</p>
+            <ul>
+              <li>Install လုပ်နိုင် (App လို)</li>
+              <li>Digital Pass Offline ကြည့်နိုင်</li>
+              <li>Internet နှေးတဲ့နေရာမှာလည်း သုံး</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Scanner UI -->
+      <section>
+        <h2>Verification App — QR Scanner</h2>
+        <div class="grid-2">
+          <div class="wireframe">┌─────────────────────┐
+│  ● SCAN             │
+├─────────────────────┤
+│    ┌───────────┐    │
+│    │ QR Frame  │    │
+│    │           │    │
+│    └───────────┘    │
+├─────────────────────┤
+│ [🔦]      [Manual]  │
+└─────────────────────┘</div>
+          <div>
+            <h3>Scan ရလဒ်များ</h3>
+            <div class="result-valid" style="margin-bottom: 0.5rem; font-size: 0.6em;">✓ VALID — အတည်ပြုပြီး ထွက်ခွာခွင့်</div>
+            <div class="result-error" style="margin-bottom: 0.5rem; font-size: 0.6em;">✕ FORGED — အတုဖြစ်နိုင်</div>
+            <div class="result-warn" style="font-size: 0.6em;">☁ OFFLINE — အင်တာနက်မရှိ၊ သတိထား</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: User Flow Worker -->
+      <section>
+        <h2>အလုပ်သမား — User Flow</h2>
+        <div class="step-flow" style="justify-content: center; margin: 1.5rem 0;">
+          <div class="step-box">ဝင်ရောက်<br>Login</div> →
+          <div class="step-box">စာရွက်<br>တင်မည်</div> →
+          <div class="step-box secondary">အေဂျင်စီ<br>စစ်ဆေး</div> →
+          <div class="step-box secondary">ဝန်ထမ်း<br>စစ်ဆေး</div> →
+          <div class="step-box">Training<br>+ ငွေပေး</div> →
+          <div class="step-box" style="background: var(--success);">Digital<br>Pass ✓</div>
+        </div>
+        <div class="highlight-box">
+          <strong>ရလဒ်:</strong> အပတ်များစွာ → <strong>၂၄–၄၈ နာရီ</strong> · ရန်ကုန် မတက် · Broker မလို
+        </div>
+      </section>
+
+      <!-- SLIDE 15: User Flow Airport -->
+      <section>
+        <h2>လေဆိပ် — Verification Flow</h2>
+        <div class="step-flow" style="justify-content: center; margin: 1.5rem 0;">
+          <div class="step-box">Officer<br>Login</div> →
+          <div class="step-box">QR<br>Scan</div> →
+          <div class="step-box" style="background: var(--success);">VALID<br>အစိမ်း</div> →
+          <div class="step-box">ဓာတ်ပုံ<br>တိုက်စစ်</div> →
+          <div class="step-box" style="background: var(--success);">ထွက်ခွာ<br>ခွင့်ပြု ✓</div>
+        </div>
+        <p style="font-size: 0.6em; text-align: center; color: #616161;">စုစုပေါင်း &lt; ၅ စက္ကန့် · Physical Smart Card မလို</p>
+      </section>
+
+      <!-- SLIDE 16: Key Screens -->
+      <section>
+        <h2>အဓိက မျက်နှာပြင်များ — Screen Count</h2>
+        <table class="compact">
+          <thead>
+            <tr><th>Application</th><th>Platform</th><th>Screens</th><th>အဓိက မျက်နှာပြင်များ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Citizen Portal</td><td>Web Mobile</td><td>13</td><td>Login, Dashboard, Upload, Payment, Digital Pass</td></tr>
+            <tr><td>Agency Dashboard</td><td>Web Desktop</td><td>8</td><td>Job Orders, Applicants, Quota, Reports</td></tr>
+            <tr><td>Admin Console</td><td>Web Desktop</td><td>9</td><td>Review Queue, Split Review, Audit Logs</td></tr>
+            <tr><td>Verification App</td><td>Mobile Native</td><td>9</td><td>Scanner, Result, History, Sync</td></tr>
+            <tr><td>Citizen PWA</td><td>Mobile</td><td>5+</td><td>Install, Offline Pass, Camera Upload</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 17: Accessibility -->
+      <section>
+        <h2>အားလုံးအတွက် ဒီဇိုင်း — Accessibility</h2>
+        <div class="grid-2">
+          <ul style="font-size: 0.65em; line-height: 2;">
+            <li>✅ မြန်မာဘာသာ အဓိက ဘာသာစကား</li>
+            <li>✅ ခလုတ်များ အနည်းဆုံး 44px (လက်ချောင်းနဲ့ နှိပ်လွယ်)</li>
+            <li>✅ အရောင် + စာသား + icon — သုံးမျိုးဖြင့် ပြသည်</li>
+            <li>✅ Training ဗီဒီယို — မြန်မာ စာတန်းထိုး</li>
+          </ul>
+          <ul style="font-size: 0.65em; line-height: 2;">
+            <li>✅ စာလုံးအရွယ်ချဲ့ 200% ထိ ကြည့်နိုင်</li>
+            <li>✅ မျက်မမြင်သူ — Screen Reader ပံ့ပိုး</li>
+            <li>✅ အမှား message — ရှင်းလင်းသော မြန်မာဘာသာ</li>
+            <li>✅ WCAG 2.1 AA စံနှုန်း လိုက်နာ</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SLIDE 18: Roadmap -->
+      <section>
+        <h2>UI/UX လုပ်ဆောင်မည့် အဆင့်များ</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Phase 1 — PoC (၃၀ ရက်)</h3>
+            <ul>
+              <li>Low-fi Wireframes</li>
+              <li>Citizen Portal prototype</li>
+              <li>Scanner App prototype</li>
+              <li>Design System စတင်</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Phase 2 — Development</h3>
+            <ul>
+              <li>Figma Component Library</li>
+              <li>High-fi Prototypes</li>
+              <li>Usability Testing</li>
+              <li>Agency + Admin screens</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Phase 3 — Launch</h3>
+            <ul>
+              <li>Officer Training UI</li>
+              <li>Airport Pilot Test</li>
+              <li>Feedback ပေါင်းစပ်</li>
+              <li>Nationwide Rollout</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 19: Summary -->
+      <section class="center-slide">
+        <h2>အကျဉ်းချုပ်</h2>
+        <div style="font-size: 0.75em; line-height: 2; text-align: left; max-width: 700px; margin: 0 auto;">
+          <p>✅ <strong>၄ မျိုး</strong> သုံးစွဲသူ — အလုပ်သမား၊ အေဂျင်စီ၊ ဝန်ထမ်း၊ လေဆိပ်အရာရှိ</p>
+          <p>✅ <strong>၂ Platform</strong> — Web (၃ app) + Mobile (၂ app)</p>
+          <p>✅ <strong>ရိုးရှင်း၊ ယုံကြည်ရ၊ မြန်မာဘာသာ</strong> အဓိက</p>
+          <p>✅ <strong>ရန်ကုန် မတက်</strong> — ဖုန်းကနေ OWIC ရယူနိုင်</p>
+          <p>✅ <strong>QR Scan</strong> — လေဆိပ်တွင် ချက်ချင်း အတည်ပြု</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 20: Thank You -->
+      <section class="title-slide center-slide" data-background-color="#0F3460">
+        <h1>ကျေးဇူးတင်ပါသည်</h1>
+        <div class="gold-line"></div>
+        <p>မေးခွန်းများ ရှိပါသလား?</p>
+        <p class="subtitle" style="margin-top: 2rem;">
+          Documentation: <code style="color: #C9A227;">ui-ux/</code> folder<br>
+          Legend Myanmar Technology · d-OWIC · 2026
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      transition: 'slide',
+      width: 1280,
+      height: 720,
+      margin: 0.08,
+      controls: true,
+      progress: true,
+      center: false,
+    });
+  </script>
+</body>
+</html>

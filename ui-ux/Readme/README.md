@@ -35,6 +35,8 @@ d-OWIC UI/UX သည် **Web** နှင့် **Mobile** နှစ်ခု pla
 
 | Platform | Documentation | Contents |
 |----------|---------------|----------|
+| **Presentation (HTML)** | [ui-ux/presentation/UI-UX-Presentation.html](../presentation/UI-UX-Presentation.html) | Browser slide deck — present with F11 |
+| **Presentation (PPT)** | [ui-ux/presentation/UI-UX-Presentation.pptx](../presentation/UI-UX-Presentation.pptx) | PowerPoint — Ministry/stakeholder meetings |
 | **Web** | [ui-ux/web/Readme/README.md](../web/Readme/README.md) | Citizen Portal, Agency Dashboard, Admin Console — screens, flows, components |
 | **Mobile** | [ui-ux/mobile/Readme/README.md](../mobile/Readme/README.md) | Verification App, PWA mobile patterns — scanner UI, touch, offline |
 
